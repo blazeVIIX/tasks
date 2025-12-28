@@ -1,0 +1,31 @@
+﻿{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Изменить задачу{% else %}Создать задачу{% endif %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>{% if form.instance.pk %}Изменить задачу{% else %}Создать задачу{% endif %}</h2>
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                {% for field in form %}{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}
+            </div>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_title" class="form-label">Название</label>
+                <input type="text" name="title" class="form-control" id="id_title" value="{{ form.title.value|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_description" class="form-label">Описание</label>
+                <textarea name="description" class="form-control" id="id_description" rows="3">{{ form.description.value|default:'' }}</textarea>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" name="completed" class="form-check-input" id="id_completed" {% if form.completed.value %}checked{% endif %}>
+                <label class="form-check-label" for="id_completed">Выполнено</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{% url 'task_list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

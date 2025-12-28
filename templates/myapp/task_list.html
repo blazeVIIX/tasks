@@ -1,0 +1,34 @@
+﻿{% extends 'base.html' %}
+{% block title %}Мои задачи{% endblock %}
+{% block content %}
+<h2>Мои задачи</h2>
+<a href="{% url 'task_create' %}" class="btn btn-success mb-3">Создать задачу</a>
+{% if tasks %}
+    <div class="list-group">
+        {% for task in tasks %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5>{% if task.completed %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}</h5>
+                        <p class="mb-1">{{ task.description|default:"Без описания" }}</p>
+                        <small class="text-muted">
+                            Создано: {{ task.created_at|date:"d.m.Y H:i" }}
+                            {% if task.completed %}
+                                <span class="badge bg-success ms-2">Выполнено</span>
+                            {% else %}
+                                <span class="badge bg-warning ms-2">В работе</span>
+                            {% endif %}
+                        </small>
+                    </div>
+                    <div>
+                        <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-warning">Изменить</a>
+                        <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">У вас нет задач. Создайте первую!</div>
+{% endif %}
+{% endblock %}
